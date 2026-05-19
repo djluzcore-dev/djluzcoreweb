@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #0f172a 0%, #1a1f3a 50%, #0f1f35 100%);
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Neon Glow Effects */
+.neon-glow {
+  text-shadow: 0 0 10px #00d9ff, 0 0 20px #00d9ff, 0 0 30px #b325ff, 0 0 40px #ff00ff;
+  filter: drop-shadow(0 0 5px #00d9ff);
+}
+
+.neon-glow-blue {
+  box-shadow: 0 0 10px #00d9ff, 0 0 20px #00d9ff, inset 0 0 10px rgba(0, 217, 255, 0.3);
+}
+
+.neon-glow-violet {
+  box-shadow: 0 0 10px #b325ff, 0 0 20px #b325ff, inset 0 0 10px rgba(179, 37, 255, 0.3);
+}
+
+.neon-glow-magenta {
+  box-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff, inset 0 0 10px rgba(255, 0, 255, 0.3);
+}
+
+/* Animated Background */
+.animated-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, #0f172a 0%, #1a1f3a 50%, #0f1f35 100%);
+}
+
+.animated-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 50%, rgba(0, 217, 255, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 80% 80%, rgba(179, 37, 255, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 40% 20%, rgba(255, 0, 255, 0.1) 0%, transparent 50%);
+  animation: pulse 15s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Audio Waves Animation */
+.audio-waves {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  height: 40px;
+}
+
+.audio-bar {
+  width: 3px;
+  background: linear-gradient(to top, #00d9ff, #b325ff, #ff00ff);
+  border-radius: 3px;
+  animation: audioWave 0.8s ease-in-out infinite;
+}
+
+.audio-bar:nth-child(1) { animation-delay: 0s; }
+.audio-bar:nth-child(2) { animation-delay: 0.1s; }
+.audio-bar:nth-child(3) { animation-delay: 0.2s; }
+.audio-bar:nth-child(4) { animation-delay: 0.3s; }
+.audio-bar:nth-child(5) { animation-delay: 0.4s; }
+.audio-bar:nth-child(6) { animation-delay: 0.5s; }
+.audio-bar:nth-child(7) { animation-delay: 0.6s; }
+
+@keyframes audioWave {
+  0%, 100% {
+    height: 5px;
+  }
+  50% {
+    height: 30px;
+  }
+}
+
+/* Button Hover Effects */
+button {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-neon {
+  position: relative;
+  padding: 12px 28px;
+  font-weight: 600;
+  border: 2px solid #00d9ff;
+  background: transparent;
+  color: #00d9ff;
+  cursor: pointer;
+  border-radius: 8px;
+  overflow: hidden;
+  letter-spacing: 1px;
+}
+
+.btn-neon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, #00d9ff, transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s;
+}
+
+.btn-neon:hover {
+  box-shadow: 0 0 15px #00d9ff, 0 0 30px #00d9ff;
+  color: #0f172a;
+}
+
+.btn-neon:hover::before {
+  transform: translateX(100%);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #00d9ff, #b325ff);
+  border: none;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 20px #00d9ff, 0 0 30px #b325ff;
+  transform: scale(1.05);
+}
+
+/* Smooth Transitions */nselect {
+  transition: all 0.3s ease;
+}
+
+input, select, textarea {
+  transition: all 0.3s ease;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(0, 217, 255, 0.3);
+  color: #ffffff;
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #00d9ff;
+  box-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+  background: rgba(15, 23, 42, 0.95);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.8);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #00d9ff, #b325ff);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #b325ff, #ff00ff);
+}
+
+/* Modal Animation */
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-content {
+  animation: modalSlideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+  
+  .neon-glow {
+    text-shadow: 0 0 5px #00d9ff, 0 0 10px #00d9ff, 0 0 15px #b325ff;
+  }
+}

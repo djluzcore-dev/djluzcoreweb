@@ -15,6 +15,7 @@ export function Providers({ children }: { children: ReactNode }) {
             color: '#fff',
             border: '1px solid #00d9ff',
             borderRadius: '8px',
+            boxShadow: '0 0 10px rgba(0, 217, 255, 0.5)',
           },
         }}
       />
